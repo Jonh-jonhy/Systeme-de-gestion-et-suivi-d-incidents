@@ -1,0 +1,33 @@
+# ===== Secrets : ne jamais versionner =====
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+
+# ===== Mobile : Expo / React Native =====
+node_modules/
+.expo/
+dist/
+web-build/
+npm-debug.*
+yarn-error.log
+/mobile/android/
+/mobile/ios/
+
+# ===== Backend : Python / Odoo =====
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# ===== Éditeurs et système =====
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+
+# ==== fichier perso ====
+config.txt
