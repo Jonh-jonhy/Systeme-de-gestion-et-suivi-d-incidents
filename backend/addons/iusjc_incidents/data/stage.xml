@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="stage_iusjc_new" model="maintenance.stage">
+        <field name="name">Nouveau</field>
+        <field name="sequence">1</field>
+    </record>
+    <record id="stage_iusjc_assigned" model="maintenance.stage">
+        <field name="name">Affecté</field>
+        <field name="sequence">2</field>
+    </record>
+    <record id="stage_iusjc_in_progress" model="maintenance.stage">
+        <field name="name">En cours</field>
+        <field name="sequence">3</field>
+    </record>
+    <record id="stage_iusjc_resolved" model="maintenance.stage">
+        <field name="name">Résolu</field>
+        <field name="sequence">4</field>
+        <field name="done" eval="True"/>
+    </record>
+    <record id="stage_iusjc_closed" model="maintenance.stage">
+        <field name="name">Clôturé</field>
+        <field name="sequence">5</field>
+        <field name="done" eval="True"/>
+    </record>
+</odoo>
