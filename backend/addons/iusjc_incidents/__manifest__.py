@@ -4,7 +4,7 @@
     'category': 'Maintenance',
     'summary': 'Gestion et suivi des incidents universitaires',
     'depends': ['base', 'maintenance'],
-    'data': [],
+    'data': ['security/security.xml'],
     'license': 'LGPL-3',
     'installable': True,
     'application': True,

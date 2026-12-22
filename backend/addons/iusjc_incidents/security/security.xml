@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="group_iusjc_student" model="res.groups">
+        <field name="name">Étudiant</field>
+    </record>
+    <record id="group_iusjc_technician" model="res.groups">
+        <field name="name">Technicien</field>
+    </record>
+    <record id="group_iusjc_manager" model="res.groups">
+        <field name="name">Responsable</field>
+    </record>
+        <record id="group_iusjc_admin" model="res.groups">
+        <field name="name">Administrateur</field>
+    </record>
+</odoo>
