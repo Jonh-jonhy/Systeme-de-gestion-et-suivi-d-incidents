@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="building_b" model="iusjc.building">
+        <field name="name">Résidence B</field>
+    </record>
+    <record id="floor_b2" model="iusjc.floor">
+        <field name="number">2</field>
+        <field name="building_id" ref="building_b"/>
+    </record>
+    <record id="room_b204" model="iusjc.room">
+        <field name="number">204</field>
+        <field name="floor_id" ref="floor_b2"/>
+    </record>
+
+    <record id="user_test_student" model="res.users">
+        <field name="name">Kamelia Ngo Bikoï</field>
+        <field name="login">etudiant@iusjc.test</field>
+        <field name="password">test1234</field>
+        <field name="role">student</field>
+        <field name="matricule">IUSJC-2024-0418</field>
+        <field name="room_id" ref="room_b204"/>
+        <field name="group_ids" eval="[(4, ref('base.group_user')), (4, ref('group_iusjc_student'))]"/>
+    </record>
+    <record id="user_test_technician" model="res.users">
+        <field name="name">Marc Tchoupo</field>
+        <field name="login">technicien@iusjc.test</field>
+        <field name="password">test1234</field>
+        <field name="role">technician</field>
+        <field name="group_ids" eval="[(4, ref('base.group_user')), (4, ref('group_iusjc_technician'))]"/>
+    </record>
+    <record id="user_test_manager" model="res.users">
+        <field name="name">Responsable Test</field>
+        <field name="login">responsable@iusjc.test</field>
+        <field name="password">test1234</field>
+        <field name="role">manager</field>
+        <field name="group_ids" eval="[(4, ref('base.group_user')), (4, ref('group_iusjc_manager'))]"/>
+    </record>
+
+    <record id="base.user_admin" model="res.users">
+        <field name="role">admin</field>
+        <field name="group_ids" eval="[(4, ref('group_iusjc_admin'))]"/>
+    </record>
+</odoo>
