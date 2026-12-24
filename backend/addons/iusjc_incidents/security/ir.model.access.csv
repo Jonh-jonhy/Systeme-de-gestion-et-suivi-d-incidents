@@ -17,7 +17,7 @@ access_equipment_manager,equipment manager,maintenance.model_maintenance_equipme
 access_equipment_admin,equipment admin,maintenance.model_maintenance_equipment,group_iusjc_admin,1,1,1,1
 access_request_student,request student,maintenance.model_maintenance_request,group_iusjc_student,1,0,1,0
 access_request_technician,request technician,maintenance.model_maintenance_request,group_iusjc_technician,1,1,0,0
-access_request_manager,request manager,maintenance.model_maintenance_request,group_iusjc_manager,1,1,1,0
+access_request_manager,request manager,maintenance.model_maintenance_request,group_iusjc_manager,1,1,0,0
 access_request_admin,request admin,maintenance.model_maintenance_request,group_iusjc_admin,1,1,1,1
 access_intervention_student,intervention student,model_iusjc_intervention,group_iusjc_student,1,0,0,0
 access_intervention_technician,intervention technician,model_iusjc_intervention,group_iusjc_technician,1,1,0,0

@@ -33,11 +33,11 @@
         <field name="login">responsable@iusjc.test</field>
         <field name="password">test1234</field>
         <field name="role">manager</field>
-        <field name="group_ids" eval="[(4, ref('base.group_user')), (4, ref('group_iusjc_manager'))]"/>
+        <field name="group_ids" eval="[(4, ref('base.group_user')), (4, ref('group_iusjc_manager')), (4, ref('maintenance.group_equipment_manager'))]"/>
     </record>
 
     <record id="base.user_admin" model="res.users">
         <field name="role">admin</field>
-        <field name="group_ids" eval="[(4, ref('group_iusjc_admin'))]"/>
+        <field name="group_ids" eval="[(4, ref('group_iusjc_admin')), (4, ref('maintenance.group_equipment_manager'))]"/>
     </record>
 </odoo>
