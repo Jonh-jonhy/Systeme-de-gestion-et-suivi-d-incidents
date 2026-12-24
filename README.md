@@ -32,7 +32,7 @@ Un étudiant signale une panne, un responsable l'affecte à un technicien, le te
 
 - [Git](https://git-scm.com/)
 - [Docker Desktop](https://www.docker.com/products/docker-desktop/) (avec WSL 2 sous Windows)
-- [Node.js](https://nodejs.org/) : version LTS (voir la version utilisée par l'équipe : *à compléter*)
+- [Node.js](https://nodejs.org/) : version LTS 24.21.0)
 - Un éditeur de code (VS Code conseillé)
 
 ## Démarrer le backend
