@@ -5,7 +5,7 @@ class IusjcUser(models.Model):
 
     matricule = fields.Char(string="Matricule")
     speciality = fields.Char(string="Specialite")
-    role = fields.Selection([
+    iusjc_role = fields.Selection([
         ('student', 'Étudiant'),
         ('technician', 'Technicien'),
         ('manager', 'Responsable'),

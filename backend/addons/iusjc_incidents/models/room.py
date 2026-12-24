@@ -1,6 +1,7 @@
 from odoo import models, fields
 
 class IusjcRoom(models.Model):
+    _rec_name = 'number'
     _name = 'iusjc.room'
     _description = 'une chambre d\'un niveau'
 
