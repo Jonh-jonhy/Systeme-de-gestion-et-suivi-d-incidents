@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="category_electricity" model="maintenance.equipment.category">
+        <field name="name">Électricité &amp; Ventilation</field>
+    </record>
+
+    <record id="equipment_fan_v204" model="maintenance.equipment">
+        <field name="name">Ventilateur mural #V-204</field>
+        <field name="description">Ventilateur mural oscillant 3 vitesses.</field>
+        <field name="qr_code">IUSJC-EQ-V204</field>
+        <field name="state">good</field>
+        <field name="room_id" ref="room_b204"/>
+        <field name="category_id" ref="category_electricity"/>
+    </record>
+
+    <record id="incident_fan" model="maintenance.request">
+        <field name="name">Ventilateur en panne</field>
+        <field name="detail">Le ventilateur ne démarre plus depuis ce matin.</field>
+        <field name="room_id" ref="room_b204"/>
+        <field name="equipment_id" ref="equipment_fan_v204"/>
+        <field name="stage_id" ref="stage_iusjc_new"/>
+        <field name="priority">2</field>
+        <field name="create_uid" ref="user_test_student"/>
+    </record>
+
+    <record id="incident_bulb" model="maintenance.request">
+        <field name="name">Ampoule grillée</field>
+        <field name="detail">L'ampoule du plafond ne s'allume plus.</field>
+        <field name="room_id" ref="room_b204"/>
+        <field name="stage_id" ref="stage_iusjc_assigned"/>
+        <field name="priority">1</field>
+        <field name="user_id" ref="user_test_technician"/>
+        <field name="create_uid" ref="user_test_student"/>
+    </record>
+
+    <record id="incident_lock" model="maintenance.request">
+        <field name="name">Serrure armoire bloquée</field>
+        <field name="detail">La clé tourne dans le vide.</field>
+        <field name="room_id" ref="room_b204"/>
+        <field name="stage_id" ref="stage_iusjc_resolved"/>
+        <field name="priority">0</field>
+        <field name="user_id" ref="user_test_technician"/>
+        <field name="create_uid" ref="user_test_student"/>
+    </record>
+</odoo>
