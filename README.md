@@ -14,6 +14,28 @@ Un étudiant signale une panne, un responsable l'affecte à un technicien, le te
 
 **Profils :** Étudiant, Technicien, Responsable, Administrateur.
 
+## Versions de l'équipe
+
+| Outil | Version |
+|---|---|
+| Odoo | 19.0 |
+| PostgreSQL | 16 |
+| Node.js | 24.21.0 |
+| Expo SDK | 58 |
+| React Native | 0.88.2 |
+
+Chacun vérifie ses versions avant de commencer : `node --version`, `docker --version`, `git --version`.
+
+## Conventions de l'équipe
+
+Page de référence : https://claude.ai/artifact/Gt3BaB2pfwYRvV3E99BfLT
+
+Règles principales :
+- code en anglais, textes affichés en français ;
+- les réponses de l'API passent par `ok()` / `fail()`, jamais par du JSON écrit à la main ;
+- toute modification de modèle : redémarrer Odoo, puis mettre à niveau l'addon ;
+- ne jamais pousser sur `main` : une branche par fonctionnalité, puis Pull Request.
+
 ## Structure du dépôt
 
 ```
@@ -25,10 +47,17 @@ Un étudiant signale une panne, un responsable l'affecte à un technicien, le te
 │           ├── controllers/    # API pour l'application mobile
 │           ├── security/       # groupes, droits d'accès, règles d'enregistrement
 │           └── data/           # étapes, comptes de test, données de démonstration
-├── mobile/                     # application Expo
+├── mobile/
+│   └── iusj_incident/          # application Expo
+│       └── src/
+│           ├── app/            # routes (Expo Router) : login, student/, technician/, manager/, admin/
+│           ├── api/            # client.ts (appels à Odoo), auth.ts
+│           ├── components/     # composants partagés
+│           ├── constants/      # couleurs, espacements
+│           ├── context/        # AuthContext (utilisateur connecté)
+│           └── types/          # types TypeScript partagés
 ├── docker-compose.yml
-├── .env.example                # modèle de configuration (versionné)
-├── .env                        # votre configuration locale (ignoré par Git)
+├── .env.example
 └── README.md
 ```
 
@@ -36,7 +65,7 @@ Un étudiant signale une panne, un responsable l'affecte à un technicien, le te
 
 - Git
 - Docker Desktop (avec WSL 2 sous Windows)
-- Node.js LTS : version de l'équipe *à compléter*
+- Node.js 24.21.0
 - VS Code conseillé
 
 ## Démarrer le backend
@@ -66,7 +95,7 @@ Un étudiant signale une panne, un responsable l'affecte à un technicien, le te
 
 ## Comptes de test
 
-Créés par l'addon (`data/test_data.xml`). Mot de passe de développement uniquement : **à retirer avant tout déploiement**.
+Créés par l'addon (`data/test_data.xml`). Mots de passe de développement uniquement : **à retirer avant tout déploiement**.
 
 | Rôle | Identifiant | Mot de passe |
 |---|---|---|
@@ -74,6 +103,37 @@ Créés par l'addon (`data/test_data.xml`). Mot de passe de développement uniqu
 | Technicien | `technicien@iusjc.test` | `test1234` |
 | Responsable | `responsable@iusjc.test` | `test1234` |
 | Administrateur | le compte créé à l'initialisation de la base | |
+
+## Démarrer l'application mobile
+
+Le backend doit déjà tourner.
+
+1. Installer les dépendances :
+   ```
+   cd mobile/iusj_incident
+   npm install
+   ```
+
+2. Créer le fichier `.env` du mobile à partir de `.env.example`, puis y mettre l'adresse de **votre** PC :
+   ```
+   EXPO_PUBLIC_API_URL=http://VOTRE_IP:8069
+   ```
+   - Votre IP : `ipconfig`, ligne « Adresse IPv4 » de la carte **Wi-Fi**.
+   - Téléphone réel : le téléphone et le PC doivent être sur le **même Wi-Fi**.
+   - Émulateur Android : `http://10.0.2.2:8069`.
+   - Si le téléphone n'atteint pas le serveur, ouvrir le port dans le pare-feu (PowerShell en administrateur) :
+     ```
+     New-NetFirewallRule -DisplayName "Odoo 8069" -Direction Inbound -Protocol TCP -LocalPort 8069 -Action Allow
+     ```
+   - Cette IP peut changer d'un jour à l'autre : la mettre à jour si l'application ne joint plus le serveur.
+
+3. Lancer :
+   ```
+   npx expo start -c
+   ```
+   Le `-c` vide le cache : à utiliser après chaque modification du `.env`.
+
+4. Se connecter avec un compte de test. Chaque rôle arrive sur son propre espace.
 
 ## Travailler sur l'addon
 
@@ -123,8 +183,8 @@ Toutes les routes répondent au même format :
 | `/api/auth/login` | POST | Corps `{"login", "password"}`, renvoie un `token` et l'utilisateur |
 | `/api/auth/me` | GET | Utilisateur courant. En-tête `Authorization: Bearer <token>` |
 
-En-tête à ajouter si besoin : `X-Odoo-Database: iusjc`.
-Une requête sans token valide est refusée par Odoo avec un code **401**, avant d'arriver au code de l'addon : l'application doit traiter ce code quelle que soit la forme de la réponse.
+En-tête à ajouter : `X-Odoo-Database: iusjc`.
+Une requête sans token valide est refusée par Odoo avec un code **401**, avant d'arriver au code de l'addon. Côté mobile, `src/api/client.ts` traite ce cas et déconnecte l'utilisateur.
 
 ## Correspondance diagramme / code
 
@@ -141,14 +201,6 @@ Une requête sans token valide est refusée par Odoo avec un code **401**, avant
 | rôle de l'utilisateur | `iusjc_role` (le champ `role` appartient à Odoo, ne pas le redéfinir) |
 | description d'un incident | `detail` |
 
-## Conventions
-
-- **Code en anglais**, tout ce que lit l'utilisateur en français (libellés, messages, commentaires).
-- Un fichier par modèle dans `models/`, un fichier par domaine dans `controllers/`.
-- Les endpoints répondent avec `ok()` et `fail()` de `controllers/helpers.py`, jamais en construisant le JSON à la main.
-- Après toute modification de modèle : redémarrer, puis mettre à niveau.
-- Les données de départ (groupes, étapes, comptes) se déclarent en XML dans l'addon, jamais saisies à la main dans l'interface : sinon les autres développeurs ne les auront pas.
-
 ## Commandes Docker utiles
 
 | Commande | Effet |
@@ -161,25 +213,6 @@ Une requête sans token valide est refusée par Odoo avec un code **401**, avant
 | `docker compose exec db psql -U odoo -d iusjc` | Terminal PostgreSQL (adapter `-U` à `POSTGRES_USER`) |
 
 > Les deux volumes vont ensemble : `db-data` (base) et `odoo-data` (fichiers joints, dont les photos d'incidents).
-
-## Démarrer l'application mobile
-
-```
-cd mobile/iusj_incident
-npm install
-npx expo start
-```
-
-*À compléter par l'équipe : URL de l'API selon l'environnement, test sur téléphone réel.*
-
-## Versions de l'équipe
-
-| Outil | Version |
-|---|---|
-| Odoo | 19.0 |
-| PostgreSQL | 16 |
-| Node.js | *à compléter* |
-| Expo SDK | *à compléter* |
 
 ## Règles de collaboration
 
@@ -206,5 +239,6 @@ npx expo start
 
 - Les « opérations effectuées » d'une intervention ne sont pas encore modélisées.
 - Le compte étudiant accède à l'interface web d'Odoo : à restreindre avant le déploiement.
-- Le nom d'une chambre s'affiche pour l'instant avec son seul numéro : un nom complet (bâtiment, étage, chambre) est prévu.
-- Les clés API ont une durée de vie limitée : prévoir le renouvellement du token.
+- Le nom d'une chambre s'affiche avec son seul numéro : un nom complet (bâtiment, étage, chambre) est prévu.
+- Les clés API ont une durée de vie limitée (30 jours) : prévoir le renouvellement du token.
+- Un serveur en HTTPS sera nécessaire pour une application publiée sur le Play Store.
