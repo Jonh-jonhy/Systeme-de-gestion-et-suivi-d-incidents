@@ -31,12 +31,10 @@ class AuthController(http.Controller):
     def me(self, **kwargs):
         user = request.env.user
         return ok({
-            'data': {
-                'id': user.id,
-                'name': user.name,
-                'email': user.email,
-                'role': user.iusjc_role,
-                'matricule': user.matricule or None,
-                'room': user.room_id.display_name or None,
-            },
+            'id': user.id,
+            'name': user.name,
+            'email': user.email,
+            'role': user.iusjc_role,
+            'matricule': user.matricule or None,
+            'room': user.room_id.display_name or None,
         })
