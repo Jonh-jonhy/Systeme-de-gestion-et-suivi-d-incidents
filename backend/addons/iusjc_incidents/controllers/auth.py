@@ -23,10 +23,8 @@ class AuthController(http.Controller):
         token = request.env['res.users.apikeys']._generate('rpc', 'mobile', expiration)
         user = request.env.user
         return ok({
-            'data': {
-                'token': token,
-                'user': {'id': user.id, 'name': user.name, 'role': user.iusjc_role},
-            }
+            'token': token,
+            'user': {'id': user.id, 'name': user.name, 'role': user.iusjc_role},
         })
 
     @http.route('/api/auth/me', type='http', auth='bearer', methods=['GET'])
