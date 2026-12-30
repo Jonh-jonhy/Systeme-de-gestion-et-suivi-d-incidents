@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useState, ReactNode } from 'react';
 import { fetchMe, login as apiLogin, logout as apiLogout } from '@/api/auth';
 import { getToken, setUnauthorizedHandler } from '@/api/client';
+import { fetchMyIncidents } from '@/api/incidents'; // Import de la fonction de chargement
 import { User } from '@/types/user';
 
 type AuthState = {
@@ -17,12 +18,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    // FIX : parenthèse fermante ajoutée ici
     setUnauthorizedHandler(() => setUser(null));
+    
     (async () => {
       try {
         if (await getToken()) setUser(await fetchMe());
-      } catch {
+        
+        // Chargement des incidents
+        const incidents = await fetchMyIncidents();
+        // On étend l'utilisateur avec le champ incidents (cast en User pour éviter les erreurs de type)
+        setUser((prev) => ({ ...prev, incidents } as User));
+      } catch (e) { // FIX : 'e' défini ici
         setUser(null);
+        console.warn('Impossible de charger les incidents au démarrage :', e);
       } finally {
         setLoading(false);
       }

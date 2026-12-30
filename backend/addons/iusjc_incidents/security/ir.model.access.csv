@@ -35,3 +35,7 @@ access_team_student,team student,maintenance.model_maintenance_team,group_iusjc_
 access_team_technician,team technician,maintenance.model_maintenance_team,group_iusjc_technician,1,0,0,0
 access_team_manager,team manager,maintenance.model_maintenance_team,group_iusjc_manager,1,0,0,0
 access_team_admin,team admin,maintenance.model_maintenance_team,group_iusjc_admin,1,1,1,1
+access_incident_photo_student,incident photo student,model_iusjc_incident_photo,group_iusjc_student,1,0,1,0
+access_incident_photo_technician,incident photo technician,model_iusjc_incident_photo,group_iusjc_technician,1,0,0,0
+access_incident_photo_manager,incident photo manager,model_iusjc_incident_photo,group_iusjc_manager,1,0,0,0
+access_incident_photo_admin,incident photo admin,model_iusjc_incident_photo,group_iusjc_admin,1,1,1,1

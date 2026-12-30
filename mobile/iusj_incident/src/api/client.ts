@@ -23,6 +23,8 @@ export const setUnauthorizedHandler = (fn: () => void) => {
   onUnauthorized = fn;
 };
 
+const GENERIC_ERROR_MESSAGE = 'Une erreur est survenue. Réessaie.';
+
 type Options = { method?: 'GET' | 'POST' | 'PUT' | 'DELETE'; body?: unknown; auth?: boolean };
 
 export async function api<T>(path: string, { method = 'GET', body, auth = true }: Options = {}): Promise<T> {
@@ -42,8 +44,9 @@ export async function api<T>(path: string, { method = 'GET', body, auth = true }
       headers,
       body: body ? JSON.stringify(body) : undefined,
     });
-  } catch {
-    throw new ApiError('network_error', 'Impossible de joindre le serveur.', 0);
+  } catch (error) {
+    console.error(`[API] ${method} ${path} — échec réseau`, error);
+    throw new ApiError('network_error', GENERIC_ERROR_MESSAGE, 0);
   }
 
   if (res.status === 401 && auth) {
@@ -54,12 +57,20 @@ export async function api<T>(path: string, { method = 'GET', body, auth = true }
   let json: any = null;
   try {
     json = await res.json();
-  } catch {
-    throw new ApiError('invalid_response', 'Réponse inattendue du serveur.', res.status);
+  } catch (error) {
+    console.error(`[API] ${method} ${path} — réponse non JSON (HTTP ${res.status})`, error);
+    throw new ApiError('invalid_response', GENERIC_ERROR_MESSAGE, res.status);
   }
 
-  if (!res.ok || !json.success) {
-    throw new ApiError(json?.error?.code ?? 'unknown', json?.error?.message ?? 'Erreur inconnue.', res.status);
+  if (!res.ok || !json?.success) {
+    const code = json?.error?.code ?? 'unknown';
+    const message = json?.error?.message ?? 'Erreur inconnue.';
+    if (res.status >= 500) {
+      console.error(`[API] ${method} ${path} — erreur serveur (HTTP ${res.status})`, { code, message });
+      throw new ApiError(code, GENERIC_ERROR_MESSAGE, res.status);
+    }
+    console.warn(`[API] ${method} ${path} — requête refusée (HTTP ${res.status})`, { code, message });
+    throw new ApiError(code, message, res.status);
   }
   return json.data as T;
 }
